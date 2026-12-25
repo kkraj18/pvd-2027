@@ -392,24 +392,29 @@
         <div id="name-error" class="name-error">Please enter your name before tapping a guess!</div>
 
         <div id="poll-options">
-          <button class="poll-option" data-guess="Short Film" data-emoji="🎬">
+          <button class="poll-option" data-guess="Short Film">
             <span class="poll-bar"></span>
             <span class="poll-label">🎬 Short Film?</span>
             <span class="poll-pct"></span>
           </button>
-          <button class="poll-option" data-guess="Reunion Meetup" data-emoji="🎉">
+          <button class="poll-option" data-guess="Reunion Meetup">
             <span class="poll-bar"></span>
             <span class="poll-label">🎉 Reunion Meetup?</span>
             <span class="poll-pct"></span>
           </button>
-          <button class="poll-option" data-guess="Audio Track" data-emoji="🎵">
+          <button class="poll-option" data-guess="Audio Track">
             <span class="poll-bar"></span>
             <span class="poll-label">🎵 Audio Track?</span>
             <span class="poll-pct"></span>
           </button>
-          <button class="poll-option" data-guess="Meme Reel" data-emoji="😂">
+          <button class="poll-option" data-guess="Meme Reel">
             <span class="poll-bar"></span>
             <span class="poll-label">😂 Meme Reel?</span>
+            <span class="poll-pct"></span>
+          </button>
+          <button class="poll-option" data-guess="Dada (Balakrishna) Movie Ticket">
+            <span class="poll-bar"></span>
+            <span class="poll-label">🎟️ "Dada" Balakrishna Movie Ticket?</span>
             <span class="poll-pct"></span>
           </button>
         </div>
@@ -524,7 +529,7 @@
     updateCountdown();
 
     // Poll / Guess Box (Zero-Backend WhatsApp Trick)
-    const STORAGE_KEY = 'pvd_2027_guess_v1';
+    const STORAGE_KEY = 'pvd_2027_guess_v2';
     const nameInput = document.getElementById('voter-name');
     const nameError = document.getElementById('name-error');
     const voteStatus = document.getElementById('vote-status');
@@ -535,7 +540,16 @@
       'Short Film': 3,
       'Reunion Meetup': 4,
       'Audio Track': 2,
-      'Meme Reel': 2
+      'Meme Reel': 2,
+      'Dada (Balakrishna) Movie Ticket': 3
+    };
+
+    const emojiMap = {
+      'Short Film': '\uD83C\uDFAC',
+      'Reunion Meetup': '\uD83C\uDF89',
+      'Audio Track': '\uD83C\uDFB5',
+      'Meme Reel': '\uD83D\uDE02',
+      'Dada (Balakrishna) Movie Ticket': '\uD83C\uDF9F\uFE0F'
     };
 
     let savedVote = null;
@@ -556,7 +570,7 @@
 
       if (vote) {
         nameInput.value = vote.name;
-        voteStatus.textContent = `Locked in, ${vote.name}! No spoilers until midnight IST on Jan 1st! 🔒`;
+        voteStatus.textContent = `Locked in, ${vote.name}! No spoilers until midnight IST on Jan 1st! \uD83D\uDD12`;
         shareGuessBtn.classList.remove('hidden');
       }
     }
@@ -574,8 +588,7 @@
         nameError.style.display = 'none';
         savedVote = {
           name,
-          guess: btn.dataset.guess,
-          emoji: btn.dataset.emoji
+          guess: btn.dataset.guess
         };
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedVote)); } catch (e) {}
         renderPoll(savedVote);
@@ -588,7 +601,9 @@
 
     shareGuessBtn.addEventListener('click', () => {
       if (!savedVote) return;
-      const text = `Hey PVD gang! I'm ${savedVote.name}, and my guess for the Jan 1st, 2027 surprise is ${savedVote.emoji} ${savedVote.guess}! Lock in yours before midnight! 🔒`;
+      const em = emojiMap[savedVote.guess] || '';
+      const lock = '\uD83D\uDD12';
+      const text = `Hey PVD gang! I'm ${savedVote.name}, and my guess for the Jan 1st, 2027 surprise is ${em} ${savedVote.guess}! Lock in yours before midnight! ${lock}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     });
 
@@ -659,7 +674,7 @@
         step++;
         demoSeconds = (demoSeconds + 0.375) % 180;
         syncUI(demoSeconds, 180);
-      }, 375); // ~80 BPM eighth notes
+      }, 375);
     }
 
     function syncUI(curr, dur) {
@@ -719,7 +734,7 @@
     });
 
     document.getElementById('share-release-btn').addEventListener('click', () => {
-      const text = `Happy New Year 2027, Nanbaa & Nanbees! 🎉✨\nOur Prasad Video Digital vibe song "Nanbaa Nanbees" (Tamil • Telugu • Malayalam) is OUT NOW!\nListen here: ${window.location.origin}${window.location.pathname}`;
+      const text = `Happy New Year 2027, Nanbaa & Nanbees! \uD83C\uDF89\u2728\nOur Prasad Video Digital vibe song "Nanbaa Nanbees" (Tamil • Telugu • Malayalam) is OUT NOW!\nListen here: ${window.location.origin}${window.location.pathname}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     });
 
