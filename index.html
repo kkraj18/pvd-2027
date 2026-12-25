@@ -4,20 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Prasad Video Digital • 01.01.2027 Surprise Drop</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2305191d' stroke='%23f4c553' stroke-width='4'/%3E%3Cpolygon points='32,12 37,25 51,26 40,35 43,49 32,41 21,49 24,35 13,26 27,25' fill='%23f4c553'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #061f24;
-      --bg-mid: #0c353d;
+      --bg-deep: #041518;
+      --bg-mid: #0a2d34;
       --gold: #f4c553;
       --gold-dim: #c9972e;
       --crimson: #c0392b;
       --cream: #fff6e0;
       --teal-soft: #4ecdc4;
-      --card-bg: rgba(9, 40, 46, 0.86);
-      --border: rgba(244, 197, 83, 0.35);
+      --coral: #ff8a80;
+      --card-bg: rgba(7, 30, 35, 0.88);
+      --border: rgba(244, 197, 83, 0.32);
+      --accent: #f4c553;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,111 +28,257 @@
     html, body {
       min-height: 100%;
       font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top, #124c56 0%, var(--bg-deep) 65%);
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(244, 197, 83, 0.16), transparent 65%),
+        radial-gradient(circle at 50% 25%, #11444e 0%, var(--bg-deep) 72%);
       color: var(--cream);
       overflow-x: hidden;
     }
 
-    #three-canvas {
+    /* Subtle Theatre Film Grain */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    #three-canvas, #confetti-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
       pointer-events: none;
     }
+    #three-canvas { z-index: 0; }
+    #confetti-canvas { z-index: 6; }
 
     .app {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px 16px 36px;
+      justify-content: flex-start;
+      padding: 28px 16px 40px;
+    }
+
+    /* Animated Orbiting Border Shell */
+    .card-shell {
+      position: relative;
+      width: 100%;
+      max-width: 448px;
+      border-radius: 28px;
+      padding: 1.5px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68);
+    }
+
+    .card-shell::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(from 0deg, transparent 0deg 260deg, var(--accent) 310deg, transparent 360deg);
+      animation: borderOrbit 9s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes borderOrbit {
+      to { transform: rotate(360deg); }
     }
 
     .card {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 440px;
       background: var(--card-bg);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 26px 20px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(244, 197, 83, 0.06);
+      border-radius: 26.5px;
+      padding: 26px 20px 22px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: inset 0 0 38px rgba(244, 197, 83, 0.06);
       text-align: center;
+      transition: box-shadow 0.45s ease;
     }
 
+    .card-shell.lang-ta { --accent: #f4c553; }
+    .card-shell.lang-te { --accent: #4ecdc4; }
+    .card-shell.lang-ml { --accent: #ff8a80; }
+
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 5px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(244, 197, 83, 0.12);
+      border: 1px solid rgba(244, 197, 83, 0.35);
+      background: rgba(244, 197, 83, 0.1);
       color: var(--gold);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       margin-bottom: 14px;
     }
 
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      transition: background 0.35s ease;
+    }
+
+    /* Bass Speaker / Woofer Effect (Text Stays Upright) */
+    .emblem-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0 18px;
+      position: relative;
+      height: 120px;
+    }
+
+    .speaker-ring {
+      position: absolute;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .emblem-wrap.playing .speaker-ring.r1 {
+      animation: soundWave 1.6s ease-out infinite;
+    }
+    .emblem-wrap.playing .speaker-ring.r2 {
+      animation: soundWave 1.6s ease-out 0.8s infinite;
+    }
+
+    @keyframes soundWave {
+      0%   { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .emblem-glow {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      opacity: 0.18;
+      filter: blur(14px);
+      transition: opacity 0.25s ease, background 0.4s ease;
+    }
+
+    .emblem-glow.pulsing {
+      opacity: 0.5;
+    }
+
+    .emblem {
+      position: relative;
+      z-index: 2;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle at center, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 3px, transparent 6px),
+        radial-gradient(circle at 35% 30%, #1d5761 0%, #072025 65%, #030e10 100%);
+      border: 3px solid var(--gold);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 18px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.06s ease-out;
+      will-change: transform;
+    }
+
+    .emblem-top {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      line-height: 1;
+      text-shadow: 0 2px 10px rgba(244, 197, 83, 0.4);
+    }
+
+    .emblem-bot {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      color: var(--cream);
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
     h1 {
       font-family: 'Cinzel', serif;
-      font-size: 1.7rem;
-      line-height: 1.18;
+      font-size: 1.68rem;
+      line-height: 1.16;
+      letter-spacing: 0.8px;
       color: var(--gold);
-      text-shadow: 0 2px 14px rgba(244, 197, 83, 0.35);
-      margin-bottom: 8px;
+      text-shadow: 0 2px 18px rgba(244, 197, 83, 0.32);
+      margin-bottom: 6px;
     }
 
     .subtitle {
-      font-size: 0.85rem;
-      color: rgba(255, 246, 224, 0.82);
-      margin-bottom: 18px;
+      font-size: 0.83rem;
+      color: rgba(255, 246, 224, 0.8);
+      margin-bottom: 16px;
+      line-height: 1.45;
     }
 
-    /* Countdown */
+    /* Countdown with Tabular Numerals */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin: 16px 0 20px;
+      margin: 14px 0 20px;
     }
 
     .time-box {
-      background: rgba(4, 22, 26, 0.75);
-      border: 1px solid rgba(244, 197, 83, 0.28);
+      background: rgba(3, 18, 21, 0.82);
+      border: 1px solid rgba(244, 197, 83, 0.25);
       border-radius: 14px;
-      padding: 10px 4px;
+      padding: 11px 4px;
+    }
+
+    .time-box.sec-box {
+      border-color: rgba(244, 197, 83, 0.5);
     }
 
     .time-val {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--gold);
       line-height: 1;
+      font-variant-numeric: tabular-nums;
     }
 
     .time-lbl {
-      font-size: 0.62rem;
-      letter-spacing: 1px;
+      font-size: 0.6rem;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
-      color: rgba(255, 246, 224, 0.65);
-      margin-top: 4px;
+      color: rgba(255, 246, 224, 0.6);
+      margin-top: 5px;
     }
 
     /* Guess Box */
     .guess-box {
       text-align: left;
-      background: rgba(4, 22, 26, 0.62);
-      border: 1px solid rgba(244, 197, 83, 0.22);
-      border-radius: 16px;
+      background: rgba(3, 18, 21, 0.68);
+      border: 1px solid rgba(244, 197, 83, 0.2);
+      border-radius: 18px;
       padding: 14px;
-      margin-top: 10px;
+      margin-top: 6px;
     }
 
     .guess-title {
@@ -138,30 +287,30 @@
       color: var(--gold);
       margin-bottom: 10px;
       text-align: center;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
     }
 
     .name-input {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(244, 197, 83, 0.35);
-      background: rgba(6, 31, 36, 0.9);
+      border-radius: 11px;
+      border: 1px solid rgba(244, 197, 83, 0.3);
+      background: rgba(5, 24, 28, 0.92);
       color: var(--cream);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       margin-bottom: 8px;
       outline: none;
     }
 
     .name-input:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(244, 197, 83, 0.2);
+      box-shadow: 0 0 0 2px rgba(244, 197, 83, 0.18);
     }
 
     .name-error {
       display: none;
-      color: #ff8a80;
+      color: var(--coral);
       font-size: 0.72rem;
       margin-bottom: 8px;
       text-align: center;
@@ -171,13 +320,13 @@
       width: 100%;
       position: relative;
       overflow: hidden;
-      background: rgba(12, 53, 61, 0.65);
-      border: 1px solid rgba(255, 246, 224, 0.16);
+      background: rgba(10, 45, 52, 0.62);
+      border: 1px solid rgba(255, 246, 224, 0.14);
       border-radius: 11px;
       padding: 10px 12px;
       color: var(--cream);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 500;
       text-align: left;
       cursor: pointer;
@@ -185,11 +334,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      gap: 8px;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .poll-option:hover { border-color: var(--gold); transform: translateY(-1px); }
-    .poll-option.selected { border-color: var(--gold); background: rgba(244, 197, 83, 0.18); }
+    .poll-option.selected { border-color: var(--gold); background: rgba(244, 197, 83, 0.16); }
 
     .poll-bar {
       position: absolute;
@@ -197,16 +347,39 @@
       top: 0;
       bottom: 0;
       width: 0%;
-      background: linear-gradient(90deg, rgba(244, 197, 83, 0.22), rgba(192, 57, 43, 0.25));
-      transition: width 0.5s ease;
+      background: linear-gradient(90deg, rgba(244, 197, 83, 0.22), rgba(192, 57, 43, 0.24));
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 0;
     }
 
-    .poll-label, .poll-pct { position: relative; z-index: 1; }
-    .poll-pct { font-size: 0.75rem; color: var(--gold); font-weight: 600; }
+    .poll-left {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .poll-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .poll-pct {
+      position: relative;
+      z-index: 1;
+      font-size: 0.74rem;
+      color: var(--gold);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
 
     .vote-status {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--teal-soft);
       text-align: center;
       margin: 10px 0 8px;
@@ -223,53 +396,71 @@
       border-radius: 12px;
       padding: 11px 16px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
     .btn:active { transform: scale(0.98); }
     .btn-wa { background: #25d366; color: #052211; margin-top: 6px; }
-    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dim)); color: #1b1200; }
     .btn-outline {
       background: transparent;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(244, 197, 83, 0.35);
       color: var(--gold);
       margin-top: 8px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       padding: 8px 12px;
     }
 
-    /* Unlocked Player */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .dl-grid .btn-outline {
+      margin-top: 0;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+    }
+
     .hidden { display: none !important; }
 
+    /* Clickable Language Jump Pills */
     .lang-pills {
       display: flex;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .pill {
-      font-size: 0.65rem;
+      font-family: inherit;
+      font-size: 0.66rem;
       font-weight: 600;
-      letter-spacing: 0.8px;
-      padding: 3px 10px;
+      letter-spacing: 0.9px;
+      padding: 4px 12px;
       border-radius: 999px;
       text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .pill-ta { background: rgba(244, 197, 83, 0.2); color: #f4c553; border: 1px solid #f4c553; }
-    .pill-te { background: rgba(78, 205, 196, 0.2); color: #4ecdc4; border: 1px solid #4ecdc4; }
-    .pill-ml { background: rgba(255, 138, 128, 0.2); color: #ff8a80; border: 1px solid #ff8a80; }
+    .pill:active { transform: scale(0.95); }
+    .pill-ta { background: rgba(244, 197, 83, 0.15); color: var(--gold); border: 1px solid var(--gold); }
+    .pill-te { background: rgba(78, 205, 196, 0.15); color: var(--teal-soft); border: 1px solid var(--teal-soft); }
+    .pill-ml { background: rgba(255, 138, 128, 0.15); color: var(--coral); border: 1px solid var(--coral); }
 
+    /* Player */
     .player {
-      background: rgba(4, 22, 26, 0.75);
-      border: 1px solid rgba(244, 197, 83, 0.25);
-      border-radius: 16px;
+      background: rgba(3, 18, 21, 0.8);
+      border: 1px solid rgba(244, 197, 83, 0.26);
+      border-radius: 18px;
       padding: 14px;
       margin-bottom: 14px;
     }
@@ -281,30 +472,49 @@
     }
 
     .play-btn {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       border: none;
       background: linear-gradient(135deg, var(--gold), #e09f24);
       color: #1b1200;
-      font-size: 1.2rem;
-      font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 16px rgba(244, 197, 83, 0.4);
+      box-shadow: 0 4px 18px rgba(244, 197, 83, 0.4);
+      transition: transform 0.15s ease;
     }
 
-    .track-meta { flex: 1; text-align: left; }
-    .track-title { font-size: 0.9rem; font-weight: 700; color: var(--cream); }
-    .track-sub { font-size: 0.72rem; color: rgba(255, 246, 224, 0.68); }
+    .play-btn svg { width: 20px; height: 20px; }
+    .play-btn:active { transform: scale(0.94); }
+
+    .track-meta { flex: 1; text-align: left; min-width: 0; }
+    .track-title { font-size: 0.92rem; font-weight: 700; color: var(--cream); }
+    .track-sub { font-size: 0.7rem; color: rgba(255, 246, 224, 0.68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Live Audio Equalizer */
+    .eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .eq-bar {
+      width: 4px;
+      height: 5px;
+      border-radius: 99px;
+      background: linear-gradient(to top, var(--teal-soft), var(--gold));
+      transition: height 0.06s ease;
+    }
 
     .progress-wrap {
       width: 100%;
       height: 6px;
-      background: rgba(255, 246, 224, 0.15);
+      background: rgba(255, 246, 224, 0.14);
       border-radius: 999px;
       margin-top: 12px;
       overflow: hidden;
@@ -314,56 +524,53 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--teal-soft));
+      background: linear-gradient(90deg, var(--gold), var(--teal-soft), var(--coral));
       border-radius: 999px;
-      transition: width 0.15s linear;
+      transition: width 0.12s linear;
     }
 
     .time-row {
       display: flex;
       justify-content: space-between;
       font-size: 0.68rem;
-      color: rgba(255, 246, 224, 0.65);
-      margin-top: 4px;
+      color: rgba(255, 246, 224, 0.62);
+      margin-top: 5px;
+      font-variant-numeric: tabular-nums;
     }
 
+    /* Smooth Continuous Auto-Scrolling Lyrics */
     .lyrics-box {
-      max-height: 220px;
+      position: relative;
+      max-height: 230px;
       overflow-y: auto;
-      background: rgba(4, 22, 26, 0.68);
-      border: 1px solid rgba(244, 197, 83, 0.2);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: left;
+      background: rgba(3, 18, 21, 0.55);
+      border: 1px solid rgba(244, 197, 83, 0.16);
+      border-radius: 18px;
+      padding: 42px 16px;
+      text-align: center;
       margin-bottom: 14px;
-      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+    }
+
+    .lyrics-box::-webkit-scrollbar {
+      display: none;
     }
 
     .lyric-line {
-      font-size: 0.8rem;
-      line-height: 1.5;
-      padding: 5px 8px;
-      border-radius: 8px;
-      margin-bottom: 4px;
-      color: rgba(255, 246, 224, 0.58);
-      border-left: 3px solid transparent;
-      transition: all 0.25s ease;
-    }
-
-    .lyric-line.ta { border-left-color: rgba(244, 197, 83, 0.4); }
-    .lyric-line.te { border-left-color: rgba(78, 205, 196, 0.4); }
-    .lyric-line.ml { border-left-color: rgba(255, 138, 128, 0.4); }
-
-    .lyric-line.active {
-      color: #fff;
-      font-weight: 600;
-      background: rgba(244, 197, 83, 0.14);
-      transform: translateX(3px);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      padding: 6px 12px;
+      margin-bottom: 10px;
+      color: rgba(255, 246, 224, 0.92);
     }
 
     .footer {
-      font-size: 0.68rem;
-      color: rgba(255, 246, 224, 0.55);
+      font-size: 0.67rem;
+      letter-spacing: 0.4px;
+      color: rgba(255, 246, 224, 0.52);
       margin-top: 14px;
       text-align: center;
     }
@@ -371,125 +578,178 @@
 </head>
 <body>
   <canvas id="three-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
 
   <main class="app">
-    <!-- LOCKED MYSTERY VAULT (Pre-Release) -->
-    <section id="vault-view" class="card">
-      <div class="badge">Prasad Video Digital • 01.01.2027</div>
-      <h1>SURPRISE DROP</h1>
-      <p class="subtitle">Something special unlocks at midnight IST.<br />No spoilers—lock in your guess below!</p>
+    <div id="card-shell" class="card-shell lang-ta">
+      <!-- LOCKED MYSTERY VAULT -->
+      <section id="vault-view" class="card">
+        <div class="badge"><span class="badge-dot"></span> Prasad Video Digital • 01.01.2027</div>
+        <h1>SURPRISE DROP</h1>
+        <p class="subtitle">Something special unlocks at midnight IST.<br />No spoilers—lock in your guess below.</p>
 
-      <div class="countdown" aria-label="Countdown to January 1, 2027">
-        <div class="time-box"><div id="cd-days" class="time-val">00</div><div class="time-lbl">Days</div></div>
-        <div class="time-box"><div id="cd-hours" class="time-val">00</div><div class="time-lbl">Hours</div></div>
-        <div class="time-box"><div id="cd-mins" class="time-val">00</div><div class="time-lbl">Mins</div></div>
-        <div class="time-box"><div id="cd-secs" class="time-val">00</div><div class="time-lbl">Secs</div></div>
-      </div>
+        <div class="countdown" aria-label="Countdown to January 1, 2027">
+          <div class="time-box"><div id="cd-days" class="time-val">00</div><div class="time-lbl">Days</div></div>
+          <div class="time-box"><div id="cd-hours" class="time-val">00</div><div class="time-lbl">Hours</div></div>
+          <div class="time-box"><div id="cd-mins" class="time-val">00</div><div class="time-lbl">Mins</div></div>
+          <div class="time-box sec-box"><div id="cd-secs" class="time-val">00</div><div class="time-lbl">Secs</div></div>
+        </div>
 
-      <div class="guess-box">
-        <div class="guess-title">🤔 Guess What It Is!</div>
-        <input id="voter-name" class="name-input" type="text" placeholder="Enter your name first..." maxlength="40" autocomplete="name" />
-        <div id="name-error" class="name-error">Please enter your name before tapping a guess!</div>
+        <div class="guess-box">
+          <div class="guess-title">Guess What It Is</div>
+          <input id="voter-name" class="name-input" type="text" placeholder="Enter your name first..." maxlength="40" autocomplete="name" />
+          <div id="name-error" class="name-error">Please enter your name before tapping a guess.</div>
 
-        <div id="poll-options">
-          <button class="poll-option" data-guess="Short Film">
-            <span class="poll-bar"></span>
-            <span class="poll-label">🎬 Short Film?</span>
-            <span class="poll-pct"></span>
-          </button>
-          <button class="poll-option" data-guess="Reunion Meetup">
-            <span class="poll-bar"></span>
-            <span class="poll-label">🎉 Reunion Meetup?</span>
-            <span class="poll-pct"></span>
-          </button>
-          <button class="poll-option" data-guess="Audio Track">
-            <span class="poll-bar"></span>
-            <span class="poll-label">🎵 Audio Track?</span>
-            <span class="poll-pct"></span>
-          </button>
-          <button class="poll-option" data-guess="Meme Reel">
-            <span class="poll-bar"></span>
-            <span class="poll-label">😂 Meme Reel?</span>
-            <span class="poll-pct"></span>
-          </button>
-          <button class="poll-option" data-guess="Dada (Balakrishna) Movie Ticket">
-            <span class="poll-bar"></span>
-            <span class="poll-label">🎟️ "Dada" Balakrishna Movie Ticket?</span>
-            <span class="poll-pct"></span>
+          <div id="poll-options">
+            <button class="poll-option" data-guess="Short Film">
+              <span class="poll-bar"></span>
+              <span class="poll-left">
+                <svg class="poll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M8 4v5M16 4v5"/></svg>
+                <span>Short Film?</span>
+              </span>
+              <span class="poll-pct"></span>
+            </button>
+            <button class="poll-option" data-guess="Reunion Meetup">
+              <span class="poll-bar"></span>
+              <span class="poll-left">
+                <svg class="poll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Reunion Meetup?</span>
+              </span>
+              <span class="poll-pct"></span>
+            </button>
+            <button class="poll-option" data-guess="Audio Track">
+              <span class="poll-bar"></span>
+              <span class="poll-left">
+                <svg class="poll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                <span>Audio Track?</span>
+              </span>
+              <span class="poll-pct"></span>
+            </button>
+            <button class="poll-option" data-guess="Meme Reel">
+              <span class="poll-bar"></span>
+              <span class="poll-left">
+                <svg class="poll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+                <span>Meme Reel?</span>
+              </span>
+              <span class="poll-pct"></span>
+            </button>
+            <button class="poll-option" data-guess="Dada (Balakrishna) Movie Ticket">
+              <span class="poll-bar"></span>
+              <span class="poll-left">
+                <svg class="poll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
+                <span>"Dada" Balakrishna Movie Ticket?</span>
+              </span>
+              <span class="poll-pct"></span>
+            </button>
+          </div>
+
+          <div id="vote-status" class="vote-status"></div>
+          <button id="share-guess-btn" class="btn btn-wa hidden">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.04 2C6.52 2 2.04 6.48 2.04 12c0 1.77.46 3.45 1.27 4.9L2 22l5.25-1.38A9.93 9.93 0 0 0 12.04 22c5.52 0 10-4.48 10-10s-4.48-10-10-10Z"/></svg>
+            <span>Share My Guess to WhatsApp</span>
           </button>
         </div>
 
-        <div id="vote-status" class="vote-status"></div>
-        <button id="share-guess-btn" class="btn btn-wa hidden">💬 Share My Guess to WhatsApp</button>
-      </div>
+        <div class="footer">Locked until January 1, 2027 • 00:00 IST</div>
+      </section>
 
-      <div class="footer">Locked until January 1, 2027 • 00:00 IST</div>
-    </section>
+      <!-- UNLOCKED RELEASE CARD -->
+      <section id="release-view" class="card hidden">
+        <div class="badge"><span class="badge-dot"></span> Happy New Year 2027 • Out Now</div>
 
-    <!-- UNLOCKED RELEASE CARD (Jan 1, 2027 or ?preview=1) -->
-    <section id="release-view" class="card hidden">
-      <div class="badge">Happy New Year 2027 • Out Now</div>
-      <h1>NANBAA NANBEES</h1>
-      <p class="subtitle">The Prasad Video Digital Vibe Song</p>
-
-      <div class="lang-pills">
-        <span class="pill pill-ta">Tamil</span>
-        <span class="pill pill-te">Telugu</span>
-        <span class="pill pill-ml">Malayalam</span>
-      </div>
-
-      <div class="player">
-        <div class="play-row">
-          <button id="play-btn" class="play-btn" aria-label="Play or Pause">▶</button>
-          <div class="track-meta">
-            <div class="track-title">Nanbaa Nanbees</div>
-            <div id="audio-status" class="track-sub">Loading nanbaa-nanbees.mp3...</div>
+        <div id="emblem-wrap" class="emblem-wrap">
+          <span class="speaker-ring r1"></span>
+          <span class="speaker-ring r2"></span>
+          <div id="emblem-glow" class="emblem-glow"></div>
+          <div id="hero-emblem" class="emblem" aria-hidden="true">
+            <span class="emblem-top">PVD</span>
+            <span class="emblem-bot">2027</span>
           </div>
         </div>
-        <div id="progress-wrap" class="progress-wrap">
-          <div id="progress-fill" class="progress-fill"></div>
-        </div>
-        <div class="time-row">
-          <span id="time-curr">0:00</span>
-          <span id="time-total">3:00</span>
-        </div>
-        <input id="local-audio-input" type="file" accept="audio/*" class="hidden" />
-        <button id="load-local-btn" class="btn btn-outline">Load Local MP3 (Test)</button>
-      </div>
 
-      <div id="lyrics-box" class="lyrics-box">
-        <div class="lyric-line ta" data-t="0">Hey Nanbaa... Nanbees...</div>
-        <div class="lyric-line ta" data-t="8">Prasad Video Digital-la onna serntha gang-u!</div>
-        <div class="lyric-line ta" data-t="16">Ippo digital-u ulagathula eppodhume strong-u!</div>
-        <div class="lyric-line ta" data-t="24">Oru ping-u thaan, group-u full-a vibe-u... vera level-u dhaan!</div>
-        <div class="lyric-line ta" data-t="34">Namba velai paarthadhu movies, Inime poduvom reels-u, shorts-u!</div>
-        <div class="lyric-line ta" data-t="44">Appo pannom chettai, Ippo poduvom chats-u!</div>
-        <div class="lyric-line ta" data-t="52">Timeline-um illa, deadline-um illa, Namba group-il eppodhume bore-eh illa!</div>
-        <div class="lyric-line te" data-t="64">Prasad studio-lo modhalaina mana sneham, Ippudu digital-lo kooda adhe uthsaham!</div>
-        <div class="lyric-line te" data-t="76">Oka ping-u chaalu, navvulu malli vachai, Patha gnapakalu manasuku santhosham techai!</div>
-        <div class="lyric-line ml" data-t="94">Prasad-ile aa pacha kaalam orkumbol kulir-u, Ippozhum WhatsApp-il undu nammude aa cheruppu!</div>
-        <div class="lyric-line ml" data-t="108">Chaya koodicha neram, cinema kadha paranja kaalam, Digital vazhiyilum thodarum nammude ee bandham!</div>
-        <div class="lyric-line ta" data-t="126">Prasad Video Digital-il thodangina payanam, Ippudu digital-lo eppatiki ilage thodarum!</div>
-        <div class="lyric-line ta" data-t="142">Nammude ee koottam eppodhume strong-u, Hey Nanbaa... Hey Nanbees... Vera level-u dhaan!</div>
-        <div class="lyric-line ta" data-t="160">See you soon Nanbaa... See you soon Nanbees!</div>
-      </div>
+        <h1>NANBAA NANBEES</h1>
+        <p class="subtitle">The Prasad Video Digital Vibe Song</p>
 
-      <button id="share-release-btn" class="btn btn-wa">🎉 Share New Year Wish on WhatsApp</button>
-      <div class="footer">Prasad Video Digital Gang • 2027</div>
-    </section>
+        <div class="lang-pills">
+          <button class="pill pill-ta" data-jump="0">Tamil</button>
+          <button class="pill pill-te" data-jump="64">Telugu</button>
+          <button class="pill pill-ml" data-jump="94">Malayalam</button>
+        </div>
+
+        <div class="player">
+          <div class="play-row">
+            <button id="play-btn" class="play-btn" aria-label="Play or Pause">
+              <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <div class="track-meta">
+              <div class="track-title">Nanbaa Nanbees</div>
+              <div id="audio-status" class="track-sub">Loading nanbaa-nanbees.mp3...</div>
+            </div>
+            <div class="eq" id="eq-bars" aria-hidden="true">
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+            </div>
+          </div>
+          <div id="progress-wrap" class="progress-wrap">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="time-row">
+            <span id="time-curr">0:00</span>
+            <span id="time-total">3:00</span>
+          </div>
+        </div>
+
+        <div id="lyrics-box" class="lyrics-box">
+          <div class="lyric-line" data-lang="ta">Hey Nanbaa... Nanbees...</div>
+          <div class="lyric-line" data-lang="ta">Prasad Video Digital-la onna serntha gang-u!</div>
+          <div class="lyric-line" data-lang="ta">Ippo digital-u ulagathula eppodhume strong-u!</div>
+          <div class="lyric-line" data-lang="ta">Oru ping-u thaan, group-u full-a vibe-u... vera level-u dhaan!</div>
+          <div class="lyric-line" data-lang="ta">Namba velai paarthadhu movies, Inime poduvom reels-u, shorts-u!</div>
+          <div class="lyric-line" data-lang="ta">Appo pannom chettai, Ippo poduvom chats-u!</div>
+          <div class="lyric-line" data-lang="ta">Timeline-um illa, deadline-um illa, Namba group-il eppodhume bore-eh illa!</div>
+          <div class="lyric-line" data-lang="te">Prasad studio-lo modhalaina mana sneham, Ippudu digital-lo kooda adhe uthsaham!</div>
+          <div class="lyric-line" data-lang="te">Oka ping-u chaalu, navvulu malli vachai, Patha gnapakalu manasuku santhosham techai!</div>
+          <div class="lyric-line" data-lang="ml">Prasad-ile aa pacha kaalam orkumbol kulir-u, Ippozhum WhatsApp-il undu nammude aa cheruppu!</div>
+          <div class="lyric-line" data-lang="ml">Chaya koodicha neram, cinema kadha paranja kaalam, Digital vazhiyilum thodarum nammude ee bandham!</div>
+          <div class="lyric-line" data-lang="ta">Prasad Video Digital-il thodangina payanam, Ippudu digital-lo eppatiki ilage thodarum!</div>
+          <div class="lyric-line" data-lang="ta">Nammude ee koottam eppodhume strong-u, Hey Nanbaa... Hey Nanbees... Vera level-u dhaan!</div>
+          <div class="lyric-line" data-lang="ta">See you soon Nanbaa... See you soon Nanbees!</div>
+        </div>
+
+        <button id="share-release-btn" class="btn btn-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.04 2C6.52 2 2.04 6.48 2.04 12c0 1.77.46 3.45 1.27 4.9L2 22l5.25-1.38A9.93 9.93 0 0 0 12.04 22c5.52 0 10-4.48 10-10s-4.48-10-10-10Z"/></svg>
+          <span>Share New Year Wish on WhatsApp</span>
+        </button>
+
+        <div class="dl-grid">
+          <a href="nanbaa-nanbees.mp3" download="Nanbaa-Nanbees-PVD-2027.mp3" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Save MP3</span>
+          </a>
+          <button id="download-lyrics-btn" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Save Lyrics</span>
+          </button>
+        </div>
+
+        <div class="footer">Prasad Video Digital Gang • 2027</div>
+      </section>
+    </div>
   </main>
 
-  <audio id="audio-el" preload="metadata" src="nanbaa-nanbees.mp3"></audio>
+  <audio id="audio-el" preload="metadata" src="nanbaa-nanbees.mp3" crossorigin="anonymous"></audio>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
-    // Target release: Jan 1, 2027 00:00:00 IST
     const RELEASE_TIME = new Date('2027-01-01T00:00:00+05:30').getTime();
     const params = new URLSearchParams(window.location.search);
     const isPreview = params.get('preview') === '1';
 
     let isUnlocked = isPreview || Date.now() >= RELEASE_TIME;
 
+    const cardShell = document.getElementById('card-shell');
     const vaultView = document.getElementById('vault-view');
     const releaseView = document.getElementById('release-view');
 
@@ -507,7 +767,6 @@
       }
     }
 
-    // Countdown timer
     function updateCountdown() {
       const now = Date.now();
       const diff = RELEASE_TIME - now;
@@ -528,8 +787,8 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // Poll / Guess Box (Zero-Backend WhatsApp Trick)
-    const STORAGE_KEY = 'pvd_2027_guess_v2';
+    // Poll / Guess Box (Clean Plain-Text WhatsApp Share)
+    const STORAGE_KEY = 'pvd_2027_guess_v3';
     const nameInput = document.getElementById('voter-name');
     const nameError = document.getElementById('name-error');
     const voteStatus = document.getElementById('vote-status');
@@ -544,14 +803,6 @@
       'Dada (Balakrishna) Movie Ticket': 3
     };
 
-    const emojiMap = {
-      'Short Film': '\uD83C\uDFAC',
-      'Reunion Meetup': '\uD83C\uDF89',
-      'Audio Track': '\uD83C\uDFB5',
-      'Meme Reel': '\uD83D\uDE02',
-      'Dada (Balakrishna) Movie Ticket': '\uD83C\uDF9F\uFE0F'
-    };
-
     let savedVote = null;
     try { savedVote = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
 
@@ -559,7 +810,6 @@
       const counts = { ...baseCounts };
       if (vote && counts[vote.guess] !== undefined) counts[vote.guess] += 1;
       const total = Object.values(counts).reduce((a, b) => a + b, 0);
-
       pollBtns.forEach(btn => {
         const g = btn.dataset.guess;
         const pct = Math.round((counts[g] / total) * 100);
@@ -567,14 +817,12 @@
         btn.querySelector('.poll-pct').textContent = vote ? pct + '%' : '';
         btn.classList.toggle('selected', !!(vote && vote.guess === g));
       });
-
       if (vote) {
         nameInput.value = vote.name;
-        voteStatus.textContent = `Locked in, ${vote.name}! No spoilers until midnight IST on Jan 1st! \uD83D\uDD12`;
+        voteStatus.textContent = `Locked in, ${vote.name}. No spoilers until midnight IST on Jan 1st.`;
         shareGuessBtn.classList.remove('hidden');
       }
     }
-
     renderPoll(savedVote);
 
     pollBtns.forEach(btn => {
@@ -586,10 +834,7 @@
           return;
         }
         nameError.style.display = 'none';
-        savedVote = {
-          name,
-          guess: btn.dataset.guess
-        };
+        savedVote = { name, guess: btn.dataset.guess };
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedVote)); } catch (e) {}
         renderPoll(savedVote);
       });
@@ -601,23 +846,79 @@
 
     shareGuessBtn.addEventListener('click', () => {
       if (!savedVote) return;
-      const em = emojiMap[savedVote.guess] || '';
-      const lock = '\uD83D\uDD12';
-      const text = `Hey PVD gang! I'm ${savedVote.name}, and my guess for the Jan 1st, 2027 surprise is ${em} ${savedVote.guess}! Lock in yours before midnight! ${lock}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+      const text = `Hey PVD gang! I'm ${savedVote.name}, and my guess for the Jan 1st, 2027 surprise is ${savedVote.guess}! Lock in yours before midnight!`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
     });
 
-    // Audio Player + Synced Lyrics + Demo Beat Fallback
+    // Confetti Burst on First Play
+    const confCanvas = document.getElementById('confetti-canvas');
+    const confCtx = confCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiRunning = false;
+    let firstPlayDone = false;
+
+    function resizeConfetti() {
+      confCanvas.width = window.innerWidth;
+      confCanvas.height = window.innerHeight;
+    }
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ['#f4c553', '#c0392b', '#4ecdc4', '#fff6e0', '#ff8a80'];
+      for (let i = 0; i < 85; i++) {
+        confettiPieces.push({
+          x: confCanvas.width / 2,
+          y: confCanvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 11,
+          vy: (Math.random() - 1.1) * 12,
+          size: 5 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.2,
+          life: 110 + Math.random() * 50
+        });
+      }
+      if (!confettiRunning) {
+        confettiRunning = true;
+        tickConfetti();
+      }
+    }
+
+    function tickConfetti() {
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      confettiPieces = confettiPieces.filter(p => p.life > 0);
+      confettiPieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.24;
+        p.rot += p.vr;
+        p.life -= 1;
+        confCtx.save();
+        confCtx.translate(p.x, p.y);
+        confCtx.rotate(p.rot);
+        confCtx.fillStyle = p.color;
+        confCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        confCtx.restore();
+      });
+      if (confettiPieces.length > 0) requestAnimationFrame(tickConfetti);
+      else confettiRunning = false;
+    }
+
+    // Audio Player + Bass Speaker + Smooth Auto-Scrolling Lyrics
     const audioEl = document.getElementById('audio-el');
     const playBtn = document.getElementById('play-btn');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const emblemWrap = document.getElementById('emblem-wrap');
+    const heroEmblem = document.getElementById('hero-emblem');
+    const emblemGlow = document.getElementById('emblem-glow');
     const audioStatus = document.getElementById('audio-status');
     const progressWrap = document.getElementById('progress-wrap');
     const progressFill = document.getElementById('progress-fill');
     const timeCurr = document.getElementById('time-curr');
     const timeTotal = document.getElementById('time-total');
-    const lyricLines = Array.from(document.querySelectorAll('.lyric-line'));
-    const loadLocalBtn = document.getElementById('load-local-btn');
-    const localAudioInput = document.getElementById('local-audio-input');
+    const lyricsBox = document.getElementById('lyrics-box');
+    const eqBars = Array.from(document.querySelectorAll('.eq-bar'));
 
     let usingDemoBeat = false;
     let demoInterval = null;
@@ -625,10 +926,71 @@
     let demoPlaying = false;
     let demoSeconds = 0;
 
+    let audioCtx = null;
+    let analyser = null;
+    let dataArr = null;
+    let eqRaf = null;
+    let isCurrentlyPlaying = false;
+
+    function setupAnalyser() {
+      if (analyser) return;
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const src = audioCtx.createMediaElementSource(audioEl);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        src.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        dataArr = new Uint8Array(analyser.frequencyBinCount);
+      } catch (e) {
+        analyser = null;
+      }
+    }
+
+    function tickEqualizer() {
+      if (!isCurrentlyPlaying) {
+        eqBars.forEach(b => { b.style.height = '5px'; });
+        heroEmblem.style.transform = 'scale(1)';
+        eqRaf = null;
+        return;
+      }
+      if (analyser && !usingDemoBeat) {
+        analyser.getByteFrequencyData(dataArr);
+        eqBars.forEach((b, i) => {
+          const val = dataArr[i + 1] || 0;
+          b.style.height = Math.max(5, Math.round((val / 255) * 28)) + 'px';
+        });
+        const bass = ((dataArr[0] || 0) + (dataArr[1] || 0) + (dataArr[2] || 0)) / (3 * 255);
+        heroEmblem.style.transform = `scale(${(1 + bass * 0.14).toFixed(3)})`;
+      } else {
+        eqBars.forEach((b, i) => {
+          const h = 6 + Math.abs(Math.sin(Date.now() * 0.009 + i * 0.8)) * 20;
+          b.style.height = h.toFixed(0) + 'px';
+        });
+        const pulse = 1 + Math.abs(Math.sin(Date.now() * 0.008)) * 0.08;
+        heroEmblem.style.transform = `scale(${pulse.toFixed(3)})`;
+      }
+      eqRaf = requestAnimationFrame(tickEqualizer);
+    }
+
     function fmt(s) {
       const m = Math.floor(s / 60);
       const sec = Math.floor(s % 60);
       return `${m}:${String(sec).padStart(2, '0')}`;
+    }
+
+    function setPlayingVisuals(playing) {
+      isCurrentlyPlaying = playing;
+      iconPlay.classList.toggle('hidden', playing);
+      iconPause.classList.toggle('hidden', !playing);
+      emblemWrap.classList.toggle('playing', playing);
+      emblemGlow.classList.toggle('pulsing', playing);
+      if (!playing) heroEmblem.style.transform = 'scale(1)';
+      if (playing && !firstPlayDone) {
+        firstPlayDone = true;
+        launchConfetti();
+      }
+      if (playing && !eqRaf) tickEqualizer();
     }
 
     audioEl.addEventListener('loadedmetadata', () => {
@@ -639,7 +1001,7 @@
 
     audioEl.addEventListener('error', () => {
       usingDemoBeat = true;
-      audioStatus.textContent = 'Demo 80 BPM beat (upload nanbaa-nanbees.mp3)';
+      audioStatus.textContent = 'Demo 80 BPM beat (add nanbaa-nanbees.mp3)';
     });
 
     function playUdukaiHit(ctx, time, freq = 140) {
@@ -660,13 +1022,13 @@
       demoPlaying = false;
       if (demoInterval) clearInterval(demoInterval);
       demoInterval = null;
-      playBtn.textContent = '▶';
+      setPlayingVisuals(false);
     }
 
     function startDemoBeat() {
       if (!demoCtx) demoCtx = new (window.AudioContext || window.webkitAudioContext)();
       demoPlaying = true;
-      playBtn.textContent = '❚❚';
+      setPlayingVisuals(true);
       let step = 0;
       demoInterval = setInterval(() => {
         const now = demoCtx.currentTime;
@@ -678,17 +1040,33 @@
     }
 
     function syncUI(curr, dur) {
-      const pct = dur > 0 ? Math.min(100, (curr / dur) * 100) : 0;
-      progressFill.style.width = pct + '%';
+      const ratio = dur > 0 ? Math.min(1, Math.max(0, curr / dur)) : 0;
+      progressFill.style.width = (ratio * 100) + '%';
       timeCurr.textContent = fmt(curr);
-      let activeIdx = -1;
-      lyricLines.forEach((el, i) => {
-        if (curr >= Number(el.dataset.t)) activeIdx = i;
-      });
-      lyricLines.forEach((el, i) => {
-        el.classList.toggle('active', i === activeIdx);
-      });
+
+      const maxScroll = Math.max(0, lyricsBox.scrollHeight - lyricsBox.clientHeight);
+      lyricsBox.scrollTop = maxScroll * ratio;
+
+      let lang = 'ta';
+      if (ratio >= 0.35 && ratio < 0.55) lang = 'te';
+      else if (ratio >= 0.55 && ratio < 0.72) lang = 'ml';
+      cardShell.classList.remove('lang-ta', 'lang-te', 'lang-ml');
+      cardShell.classList.add('lang-' + lang);
     }
+
+    function jumpTo(seconds) {
+      if (usingDemoBeat) {
+        demoSeconds = seconds;
+        syncUI(demoSeconds, 180);
+      } else {
+        audioEl.currentTime = seconds;
+        syncUI(seconds, audioEl.duration || 180);
+      }
+    }
+
+    document.querySelectorAll('.pill[data-jump]').forEach(pill => {
+      pill.addEventListener('click', () => jumpTo(Number(pill.dataset.jump)));
+    });
 
     playBtn.addEventListener('click', () => {
       if (usingDemoBeat) {
@@ -696,20 +1074,22 @@
         else startDemoBeat();
         return;
       }
+      setupAnalyser();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       if (audioEl.paused) {
-        audioEl.play().then(() => { playBtn.textContent = '❚❚'; }).catch(() => {
+        audioEl.play().then(() => setPlayingVisuals(true)).catch(() => {
           usingDemoBeat = true;
-          audioStatus.textContent = 'Demo 80 BPM beat (upload nanbaa-nanbees.mp3)';
+          audioStatus.textContent = 'Demo 80 BPM beat (add nanbaa-nanbees.mp3)';
           startDemoBeat();
         });
       } else {
         audioEl.pause();
-        playBtn.textContent = '▶';
+        setPlayingVisuals(false);
       }
     });
 
     audioEl.addEventListener('timeupdate', () => syncUI(audioEl.currentTime, audioEl.duration || 180));
-    audioEl.addEventListener('ended', () => { playBtn.textContent = '▶'; });
+    audioEl.addEventListener('ended', () => setPlayingVisuals(false));
 
     progressWrap.addEventListener('click', (e) => {
       const rect = progressWrap.getBoundingClientRect();
@@ -722,23 +1102,26 @@
       }
     });
 
-    loadLocalBtn.addEventListener('click', () => localAudioInput.click());
-    localAudioInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      stopDemoBeat();
-      usingDemoBeat = false;
-      audioEl.src = URL.createObjectURL(file);
-      audioStatus.textContent = `Loaded: ${file.name}`;
-      audioEl.play().then(() => { playBtn.textContent = '❚❚'; });
-    });
-
     document.getElementById('share-release-btn').addEventListener('click', () => {
-      const text = `Happy New Year 2027, Nanbaa & Nanbees! \uD83C\uDF89\u2728\nOur Prasad Video Digital vibe song "Nanbaa Nanbees" (Tamil • Telugu • Malayalam) is OUT NOW!\nListen here: ${window.location.origin}${window.location.pathname}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+      const text = `Happy New Year 2027, Nanbaa & Nanbees!\nOur Prasad Video Digital vibe song "Nanbaa Nanbees" (Tamil • Telugu • Malayalam) is OUT NOW!\nListen here: ${window.location.origin}${window.location.pathname}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
     });
 
-    // Three.js Background (Vault Prism vs. Film Reel)
+    document.getElementById('download-lyrics-btn').addEventListener('click', () => {
+      const header = 'NANBAA NANBEES - Prasad Video Digital (2027)\nTamil | Telugu | Malayalam\n----------------------------------------\n\n';
+      const lines = Array.from(document.querySelectorAll('#lyrics-box .lyric-line'))
+        .map(el => `[${(el.dataset.lang || 'ta').toUpperCase()}] ${el.textContent.trim()}`)
+        .join('\n');
+      const blob = new Blob([header + lines], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Nanbaa-Nanbees-Lyrics-PVD-2027.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Three.js Background with Pointer Parallax
     const canvas = document.getElementById('three-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -753,8 +1136,7 @@
     keyLight.position.set(4, 4, 6);
     scene.add(keyLight);
 
-    // Floating particles
-    const pCount = 90;
+    const pCount = 95;
     const pGeo = new THREE.BufferGeometry();
     const pPos = new Float32Array(pCount * 3);
     for (let i = 0; i < pCount; i++) {
@@ -763,37 +1145,41 @@
       pPos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1;
     }
     pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const pMat = new THREE.PointsMaterial({ color: 0xf4c553, size: 0.06, transparent: true, opacity: 0.7 });
+    const pMat = new THREE.PointsMaterial({ color: 0xf4c553, size: 0.055, transparent: true, opacity: 0.65 });
     const particles = new THREE.Points(pGeo, pMat);
     scene.add(particles);
 
-    // Locked Vault Prism
     var vaultGroup = new THREE.Group();
     const prism = new THREE.Mesh(
       new THREE.OctahedronGeometry(1.5, 0),
       new THREE.MeshStandardMaterial({ color: 0xf4c553, wireframe: true, emissive: 0x3b2a04 })
     );
     vaultGroup.add(prism);
-    vaultGroup.position.set(0, 1.8, -1.5);
+    vaultGroup.position.set(0, 1.85, -1.6);
     scene.add(vaultGroup);
 
-    // Unlocked 3D Vintage Film Reel
     var reelGroup = new THREE.Group();
-    const ringMat = new THREE.MeshStandardMaterial({ color: 0xf4c553, metalness: 0.7, roughness: 0.3 });
-    const flange1 = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.14, 12, 36), ringMat);
+    const ringMat = new THREE.MeshStandardMaterial({ color: 0xf4c553, metalness: 0.72, roughness: 0.28 });
+    const flange1 = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.14, 12, 36), ringMat);
     flange1.position.z = 0.25;
     const flange2 = flange1.clone();
     flange2.position.z = -0.25;
-    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.6, 20), new THREE.MeshStandardMaterial({ color: 0x0c353d, metalness: 0.5 }));
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.6, 20), new THREE.MeshStandardMaterial({ color: 0x0a2d34, metalness: 0.5 }));
     core.rotation.x = Math.PI / 2;
     reelGroup.add(flange1, flange2, core);
     for (let i = 0; i < 6; i++) {
-      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.2, 0.12), ringMat);
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.3, 0.12), ringMat);
       spoke.rotation.z = (i * Math.PI) / 6;
       reelGroup.add(spoke);
     }
-    reelGroup.position.set(0, 1.6, -2);
+    reelGroup.position.set(0, 1.65, -2.1);
     scene.add(reelGroup);
+
+    let targetRotX = 0, targetRotY = 0;
+    window.addEventListener('pointermove', (e) => {
+      targetRotY = ((e.clientX / window.innerWidth) - 0.5) * 0.4;
+      targetRotX = ((e.clientY / window.innerHeight) - 0.5) * 0.3;
+    });
 
     applyViewState();
 
@@ -801,17 +1187,20 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      resizeConfetti();
     });
 
     function animate() {
       requestAnimationFrame(animate);
-      particles.rotation.y += 0.0008;
+      particles.rotation.y += 0.0007;
       if (vaultGroup.visible) {
-        prism.rotation.y += 0.008;
+        prism.rotation.y += 0.007;
         prism.rotation.x += 0.004;
       }
       if (reelGroup.visible) {
-        reelGroup.rotation.z -= 0.008;
+        reelGroup.rotation.z -= 0.007;
+        reelGroup.rotation.y += (targetRotY - reelGroup.rotation.y) * 0.05;
+        reelGroup.rotation.x += (targetRotX - reelGroup.rotation.x) * 0.05;
       }
       renderer.render(scene, camera);
     }
